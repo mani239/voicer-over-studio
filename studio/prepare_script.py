@@ -4,8 +4,11 @@ Translates scripts idiomatically into target Indian languages (never translitera
 preserves approved English technical terms, and expands numbers into spoken words.
 """
 
+import json
 import os
 import re
+import time
+import urllib.request
 from dotenv import load_dotenv
 from google import genai
 
@@ -33,6 +36,25 @@ def _has_foreign_indic_chars(text: str, target_lang_key: str) -> bool:
     return any(0x0C00 <= ord(ch) <= 0x0C7F for ch in text)
 
 
+def _call_sarvam_llm(prompt: str, sarvam_key: str) -> str:
+    """Fallback translation via Sarvam-105B (works in all Render server regions)."""
+    req = urllib.request.Request(
+        "https://api.sarvam.ai/v1/chat/completions",
+        data=json.dumps(
+            {
+                "model": "sarvam-105b",
+                "messages": [{"role": "user", "content": prompt}],
+                "temperature": 0.2,
+            }
+        ).encode("utf-8"),
+        headers={"Authorization": f"Bearer {sarvam_key}", "Content-Type": "application/json"},
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=90) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+        return (data["choices"][0]["message"]["content"] or "").strip()
+
+
 def convert_episode_with_gemini(
     episode_num: int,
     episode_body: str,
@@ -43,11 +65,12 @@ def convert_episode_with_gemini(
     """Translate/adapt one episode into natural, idiomatic target-language Markdown."""
     load_dotenv(os.path.join(BASE_DIR, ".env"))
     key = api_key or os.environ.get("GEMINI_API_KEY", "")
-    if not key:
-        raise RuntimeError("Missing GEMINI_API_KEY in .env")
+    sarvam_key = os.environ.get("SARVAM_API_KEY", "")
+    if not key and not sarvam_key:
+        raise RuntimeError("Missing GEMINI_API_KEY and SARVAM_API_KEY in .env")
 
     lang_name, native_name, script_desc, _ = LANG_INSTRUCTIONS[target_lang_key]
-    client = genai.Client(api_key=key)
+    client = genai.Client(api_key=key) if key else None
 
     extra_rule = f"\n6. CLIENT INSTRUCTIONS: {custom_instructions.strip()}" if custom_instructions.strip() else ""
     prompt = f"""You are a native {lang_name} ({native_name}) broadcast scriptwriter for voiceovers.
@@ -76,21 +99,33 @@ CRITICAL RULES (MUST FOLLOW):
 SOURCE EPISODE:
 {episode_body}
 """
-    for attempt in range(4):
-        try:
-            resp = client.models.generate_content(model="gemini-2.5-flash", contents=prompt)
-        except Exception as exc:
-            if "503" in str(exc) and attempt < 3:
-                import time
-                time.sleep(3 * (attempt + 1))
-                continue
-            raise
-        text = (resp.text or "").strip()
-        text = re.sub(r"^```(?:markdown|md)?\s*", "", text)
+    text = ""
+    for attempt in range(3):
+        raw_out = ""
+        if client is not None:
+            try:
+                resp = client.models.generate_content(model="gemini-2.5-flash", contents=prompt)
+                raw_out = (resp.text or "").strip()
+            except Exception as exc:
+                err_s = str(exc)
+                if ("FAILED_PRECONDITION" in err_s or "location" in err_s.lower()) and sarvam_key:
+                    raw_out = _call_sarvam_llm(prompt, sarvam_key)
+                elif "503" in err_s and attempt < 2:
+                    time.sleep(3 * (attempt + 1))
+                    continue
+                elif sarvam_key:
+                    raw_out = _call_sarvam_llm(prompt, sarvam_key)
+                else:
+                    raise
+        else:
+            raw_out = _call_sarvam_llm(prompt, sarvam_key)
+
+        text = re.sub(r"^```(?:markdown|md)?\s*", "", raw_out)
         text = re.sub(r"\s*```$", "", text).strip()
-        if not _has_foreign_indic_chars(text, target_lang_key) or attempt == 3:
+        if not _has_foreign_indic_chars(text, target_lang_key) or attempt == 2:
             return text
         prompt += "\n\nIMPORTANT RETRY: Your previous output still contained Telugu script characters. Translate 100% of Telugu words into pure " + lang_name + "!"
+    return text
     return text
 
 
