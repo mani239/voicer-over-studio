@@ -57,6 +57,18 @@ def serve_admin_index() -> FileResponse:
     return FileResponse(os.path.join(STATIC_DIR, "admin.html"))
 
 
+@app.get("/api/health")
+def health_check() -> dict:
+    from dotenv import load_dotenv
+    load_dotenv(os.path.join(BASE_DIR, ".env"))
+    return {
+        "ok": True,
+        "sarvam_configured": bool(os.environ.get("SARVAM_API_KEY")),
+        "gemini_configured": bool(os.environ.get("GEMINI_API_KEY")),
+        "ffmpeg": pipeline.find_ffmpeg() is not None,
+    }
+
+
 @app.get("/api/config")
 def get_config() -> dict:
     cfg = pipeline.load_config(CONFIG_PATH)
@@ -235,16 +247,19 @@ async def client_generate(
 
     raw_initial = pipeline.read_script_file(dest_path)
     working_path = dest_path
-    if _needs_translation_or_cleanup(raw_initial, lang_key) or instructions.strip():
-        prep_out = os.path.join(UPLOAD_DIR, f"client_{lang_key}_{os.path.basename(dest_path)}.md")
-        prepare_script.prepare_script_file(
-            dest_path,
-            lang_key,
-            prep_out,
-            episode_filter=episode_filter,
-            custom_instructions=instructions,
-        )
-        working_path = prep_out
+    try:
+        if _needs_translation_or_cleanup(raw_initial, lang_key) or instructions.strip():
+            prep_out = os.path.join(UPLOAD_DIR, f"client_{lang_key}_{os.path.basename(dest_path)}.md")
+            prepare_script.prepare_script_file(
+                dest_path,
+                lang_key,
+                prep_out,
+                episode_filter=episode_filter,
+                custom_instructions=instructions,
+            )
+            working_path = prep_out
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=f"Script preparation failed: {exc}") from exc
 
     raw_text = pipeline.read_script_file(working_path)
     episodes = pipeline.extract_episodes(raw_text, episode_filter)
