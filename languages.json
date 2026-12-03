@@ -1,0 +1,90 @@
+{
+  "model": "bulbul:v3",
+  "sample_rate": 24000,
+  "cost_per_1k_chars_inr": 3.0,
+  "default_speakers": ["shubh", "pooja"],
+  "all_speakers": {
+    "male": ["shubh", "rahul"],
+    "female": ["pooja", "ritu"]
+  },
+  "emotion_presets": [
+    {
+      "name": "HOOK",
+      "label": "HOOK - urgent, curious, ad-energy",
+      "pace": 1.02,
+      "temperature": 0.85,
+      "pause_ms": 450
+    },
+    {
+      "name": "DISCLAIMER",
+      "label": "DISCLAIMER - serious, trustworthy, steady",
+      "pace": 0.92,
+      "temperature": 0.45,
+      "pause_ms": 500
+    },
+    {
+      "name": "PROBLEM",
+      "label": "PROBLEM - concerned, emphatic",
+      "pace": 0.98,
+      "temperature": 0.75,
+      "pause_ms": 400
+    },
+    {
+      "name": "CTA",
+      "label": "CTA - warm, confident, motivating",
+      "pace": 1.02,
+      "temperature": 0.80,
+      "pause_ms": 450
+    }
+  ],
+  "languages": {
+    "te": {
+      "name": "Telugu",
+      "code": "te-IN",
+      "script": "SUTRA-INS-02_Telugu_Master_Script.md",
+      "enabled": true
+    },
+    "hi": {
+      "name": "Hindi",
+      "code": "hi-IN",
+      "script": "scripts/hi_master.md",
+      "enabled": true
+    },
+    "ta": {
+      "name": "Tamil",
+      "code": "ta-IN",
+      "script": "scripts/ta_master.md",
+      "enabled": true
+    },
+    "kn": {
+      "name": "Kannada",
+      "code": "kn-IN",
+      "script": "scripts/kn_master.md",
+      "enabled": true
+    },
+    "ml": {
+      "name": "Malayalam",
+      "code": "ml-IN",
+      "script": "scripts/ml_master.md",
+      "enabled": true
+    },
+    "mr": {
+      "name": "Marathi",
+      "code": "mr-IN",
+      "script": "scripts/mr_master.md",
+      "enabled": true
+    },
+    "bn": {
+      "name": "Bengali",
+      "code": "bn-IN",
+      "script": "scripts/bn_master.md",
+      "enabled": true
+    },
+    "gu": {
+      "name": "Gujarati",
+      "code": "gu-IN",
+      "script": "scripts/gu_master.md",
+      "enabled": true
+    }
+  }
+}

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vakuraa Admin — Ops &amp; Margin Console</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-dot"></div>
+      <div>
+        <h1>Vakuraa Admin Console</h1>
+        <p class="subtitle">Sarvam bulbul:v3 · 5 Indian Languages · 48 kHz / 192 kbps / -14 LUFS</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span class="pill" id="ffmpeg-badge">FFmpeg: Checking...</span>
+      <label class="toggle-wrap">
+        <input type="checkbox" id="client-mode-toggle" />
+        <span>Client Demo Mode (Hide ₹ Costs)</span>
+      </label>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="showcase">100-Min Showcase &amp; A/B</button>
+    <button class="tab" data-tab="studio">Beat Studio (50% QA)</button>
+    <button class="tab" data-tab="queue">Batch Queue (1,000m/day)</button>
+    <button class="tab" data-tab="dashboard">Ops &amp; Margin Dashboard</button>
+  </nav>
+
+  <main class="container">
+    <!-- TAB 1: SHOWCASE -->
+    <section id="tab-showcase" class="tab-panel active">
+      <div class="panel-head">
+        <div>
+          <h2>Client Showcase Library</h2>
+          <p class="muted">Mastered to exact client spec: 48,000 Hz · 192 kbps · Mono MP3 · -14 LUFS</p>
+        </div>
+        <div class="stat-chips">
+          <div class="chip"><strong id="sc-total-mins">0.0</strong><span>Total Mins</span></div>
+          <div class="chip"><strong id="sc-track-count">0</strong><span>Tracks</span></div>
+        </div>
+      </div>
+
+      <div class="filters">
+        <select id="sc-lang-filter">
+          <option value="all">All Languages (5)</option>
+          <option value="te">Telugu (te-IN)</option>
+          <option value="hi">Hindi (hi-IN)</option>
+          <option value="ta">Tamil (ta-IN)</option>
+          <option value="kn">Kannada (kn-IN)</option>
+          <option value="gu">Gujarati (gu-IN)</option>
+        </select>
+        <select id="sc-course-filter">
+          <option value="all">All Courses (1–4)</option>
+          <option value="1">Course 1: Health Insurance</option>
+          <option value="2">Course 2: After a Death</option>
+          <option value="3">Course 3: Mind &amp; Emotions</option>
+          <option value="4">Course 4: Scam-Proof Family</option>
+        </select>
+      </div>
+
+      <div class="grid-two">
+        <div class="card">
+          <h3>Vakuraa Mastered Tracks</h3>
+          <div id="showcase-list" class="track-list"></div>
+        </div>
+        <div class="card">
+          <h3>Client Original Reference Audio (A/B Compare)</h3>
+          <p class="muted small">Client's 8 original .mp3.mpeg samples (48 kHz · 192 kbps · Mono)</p>
+          <div id="reference-list" class="track-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: BEAT STUDIO -->
+    <section id="tab-studio" class="tab-panel">
+      <div class="card upload-card">
+        <h3>Upload Script (.docx / .md) &amp; Prep Episode</h3>
+        <form id="upload-form" class="form-row">
+          <input type="file" id="script-file" accept=".docx,.md,.txt" required />
+          <select id="up-lang">
+            <option value="te">Telugu (te-IN)</option>
+            <option value="hi">Hindi (hi-IN)</option>
+            <option value="ta">Tamil (ta-IN)</option>
+            <option value="kn">Kannada (kn-IN)</option>
+            <option value="gu">Gujarati (gu-IN)</option>
+          </select>
+          <select id="up-speaker">
+            <option value="shubh">shubh (Male)</option>
+            <option value="rahul">rahul (Male)</option>
+            <option value="pooja">pooja (Female)</option>
+            <option value="ritu">ritu (Female)</option>
+          </select>
+          <input type="text" id="up-ep" value="1" placeholder="Episodes (e.g. 1 or all)" class="short-input" />
+          <label class="inline-check"><input type="checkbox" id="up-hook" /> Hook Only</label>
+          <label class="inline-check"><input type="checkbox" id="up-llm" /> Auto-Convert via Gemini</label>
+          <button type="submit" class="btn primary">Load into Studio</button>
+        </form>
+      </div>
+
+      <div class="studio-toolbar card">
+        <div class="toolbar-left">
+          <select id="episode-select"></select>
+          <span class="badge" id="ep-status-badge">NO EPISODE</span>
+          <span class="muted small" id="ep-meta"></span>
+        </div>
+        <div class="toolbar-right">
+          <button id="btn-render-ep" class="btn primary">Render Mastered MP3</button>
+          <button id="btn-approve-ep" class="btn success">Approve (QA Sign-Off)</button>
+          <a id="btn-download-ep" class="btn" href="#" target="_blank" style="display:none">Download MP3</a>
+        </div>
+      </div>
+
+      <div id="ep-audio-bar" class="card" style="display:none">
+        <strong>Mastered Episode Preview:</strong>
+        <audio id="ep-player" controls style="width:100%;margin-top:8px"></audio>
+      </div>
+
+      <div id="chunks-container" class="chunks-list"></div>
+
+      <div class="card glossary-card">
+        <h3>Shared Pronunciation Glossary</h3>
+        <form id="glossary-form" class="form-row">
+          <select id="gl-lang">
+            <option value="te">te</option>
+            <option value="hi">hi</option>
+            <option value="ta">ta</option>
+            <option value="kn">kn</option>
+            <option value="gu">gu</option>
+          </select>
+          <input type="text" id="gl-src" placeholder="Source term (e.g. 100% or IRDAI)" required />
+          <input type="text" id="gl-rep" placeholder="Spoken form (e.g. వంద శాతం)" required />
+          <button type="submit" class="btn">Save Term</button>
+        </form>
+        <div id="glossary-list" class="glossary-chips"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: BATCH QUEUE -->
+    <section id="tab-queue" class="tab-panel">
+      <div class="panel-head">
+        <div>
+          <h2>Batch Production Queue (1,000 Mins/Day Engine)</h2>
+          <p class="muted">8 concurrent workers · Token-bucket rate limiter · SHA-256 chunk cache</p>
+        </div>
+        <div class="toolbar-right">
+          <button id="btn-batch-selected" class="btn primary">Queue All Prepped Episodes</button>
+          <a class="btn success" href="/api/export/zip">Download Approved ZIP</a>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Active &amp; Recent Jobs</h3>
+        <div id="jobs-list" class="jobs-list"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: OPS DASHBOARD -->
+    <section id="tab-dashboard" class="tab-panel">
+      <div class="kpi-grid">
+        <div class="kpi card"><span>Daily Target</span><strong id="kpi-target">1,000 mins/day</strong></div>
+        <div class="kpi card"><span>Cache Hits (₹0)</span><strong id="kpi-hits">0</strong></div>
+        <div class="kpi card internal-cost"><span>Billed Chars</span><strong id="kpi-chars">0</strong></div>
+        <div class="kpi card internal-cost"><span>Est. Sarvam Spend</span><strong id="kpi-cost">₹0.00</strong></div>
+        <div class="kpi card internal-cost"><span>Cache Savings</span><strong id="kpi-saved">₹0.00</strong></div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h3>Episode QA &amp; Retake Budget Monitor (25% Cap)</h3>
+        <div id="dash-episodes"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

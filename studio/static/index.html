@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vakuraa — Voice Studio</title>
+  <link rel="stylesheet" href="/static/client.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside id="sidebar" class="sidebar" aria-label="Workspace navigation">
+      <div class="sidebar-brand">Vakuraa</div>
+      <div class="sidebar-top">
+        <button id="btn-new-chat" class="new-btn">+ New Voiceover</button>
+        <button id="btn-open-showcase" class="nav-btn">Sample Library</button>
+      </div>
+      <div class="sidebar-label">Your Episodes</div>
+      <div id="history-list" class="history-list"></div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="btn-mobile-menu" class="menu-btn" aria-label="Toggle sidebar" aria-expanded="false">Menu</button>
+          <span class="brand-title">Vakuraa</span>
+        </div>
+        <a class="btn-outline" href="/api/export/zip">Download Approved</a>
+      </header>
+
+      <div id="chat-feed" class="chat-feed">
+        <div id="welcome-view" class="welcome-view">
+          <h1 class="hero-title">Prepare your script<br />Generate studio audio</h1>
+          <p class="lead">Attach a script below, pick a language and voice, and add any delivery notes. Review your translated lines first, then generate audio when ready.</p>
+          <ol class="workflow-steps">
+            <li><strong>1. Upload &amp; Translate</strong> — Attach a <code>.docx</code> or <code>.md</code> script and select your target language.</li>
+            <li><strong>2. Review &amp; Refine</strong> — Edit any translated line and choose a natural tone before rendering.</li>
+            <li><strong>3. Generate Audio</strong> — Click <em>Generate Audio</em> to produce broadcast-ready MP3s.</li>
+          </ol>
+        </div>
+
+        <div id="episode-view" class="episode-view" style="display:none"></div>
+
+        <div id="showcase-view" class="showcase-view" style="display:none">
+          <div class="showcase-head">
+            <div>
+              <h2 class="section-title">Sample Library</h2>
+              <p class="muted">1-minute Episode 1 samples (2 Male, 2 Female) across all 5 languages.</p>
+            </div>
+            <div class="filter-row">
+              <select id="sc-lang" aria-label="Filter by language">
+                <option value="all">All Languages (5)</option>
+                <option value="te">Telugu</option>
+                <option value="hi">Hindi</option>
+                <option value="ta">Tamil</option>
+                <option value="kn">Kannada</option>
+                <option value="gu">Gujarati</option>
+              </select>
+              <select id="sc-course" aria-label="Filter by course">
+                <option value="all">All Courses</option>
+                <option value="1">Health Insurance Mastery</option>
+                <option value="2">After a Death in the Family</option>
+                <option value="3">Mind &amp; Emotions Decoded</option>
+                <option value="4">Scam-Proof Your Family</option>
+              </select>
+            </div>
+          </div>
+          <div id="showcase-cards" class="showcase-cards"></div>
+        </div>
+      </div>
+
+      <form id="composer-form" class="composer-wrap">
+        <div class="composer-box">
+          <div class="composer-controls">
+            <label class="file-pill">
+              <input type="file" id="c-file" accept=".docx,.md,.txt" required hidden />
+              <span id="c-file-label">Attach Script (.docx / .md)</span>
+            </label>
+            <select id="c-lang" aria-label="Language">
+              <option value="te">Telugu</option>
+              <option value="hi">Hindi</option>
+              <option value="ta">Tamil</option>
+              <option value="kn">Kannada</option>
+              <option value="gu">Gujarati</option>
+            </select>
+            <select id="c-voice" aria-label="Voice">
+              <option value="shubh">Shubh (Male)</option>
+              <option value="rahul">Rahul (Male)</option>
+              <option value="pooja">Pooja (Female)</option>
+              <option value="ritu">Ritu (Female)</option>
+            </select>
+            <select id="c-scope" aria-label="Scope">
+              <option value="hook">Hook Sample (~1 min)</option>
+              <option value="ep1" selected>Episode 1</option>
+              <option value="ep1_3">Episodes 1–3</option>
+              <option value="all">Full Course</option>
+            </select>
+          </div>
+          <div class="composer-input-row">
+            <input type="text" id="c-instructions" placeholder="Optional instructions (e.g., keep tone warm and urgent, pronounce IRDAI clearly)..." />
+            <button type="submit" id="c-submit" class="send-btn">Prepare Script</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/static/client.js"></script>
+</body>
+</html>

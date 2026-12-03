@@ -1,0 +1,11 @@
+.env
+studio_data.db*
+.cache/
+uploads/
+output/
+output_studio/
+__pycache__/
+*.pyc
+chat_history/
+client_samples/
+samples/

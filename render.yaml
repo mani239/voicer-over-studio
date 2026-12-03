@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: vakuraa-studio
+    runtime: docker
+    plan: starter
+    envVars:
+      - key: SARVAM_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+    disk:
+      name: vakuraa-data
+      mountPath: /app/data
+      sizeGB: 10
