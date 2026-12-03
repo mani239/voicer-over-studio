@@ -1,0 +1,425 @@
+{
+  "total_minutes": 67.91,
+  "track_count": 41,
+  "tracks": [
+    {
+      "course_id": 1,
+      "title": "Telugu — Shubh (Male) 1-Min Sample",
+      "lang_key": "te",
+      "speaker": "shubh",
+      "episode": 1,
+      "rel_path": "samples_5lang/te_ep01_hook_shubh.mp3",
+      "duration_sec": 46.3
+    },
+    {
+      "course_id": 1,
+      "title": "Telugu — Rahul (Male) 1-Min Sample",
+      "lang_key": "te",
+      "speaker": "rahul",
+      "episode": 1,
+      "rel_path": "samples_5lang/te_ep01_hook_rahul.mp3",
+      "duration_sec": 57.4
+    },
+    {
+      "course_id": 1,
+      "title": "Telugu — Pooja (Female) 1-Min Sample",
+      "lang_key": "te",
+      "speaker": "pooja",
+      "episode": 1,
+      "rel_path": "samples_5lang/te_ep01_hook_pooja.mp3",
+      "duration_sec": 57.0
+    },
+    {
+      "course_id": 1,
+      "title": "Telugu — Ritu (Female) 1-Min Sample",
+      "lang_key": "te",
+      "speaker": "ritu",
+      "episode": 1,
+      "rel_path": "samples_5lang/te_ep01_hook_ritu.mp3",
+      "duration_sec": 53.2
+    },
+    {
+      "course_id": 1,
+      "title": "Hindi — Shubh (Male) 1-Min Sample",
+      "lang_key": "hi",
+      "speaker": "shubh",
+      "episode": 1,
+      "rel_path": "samples_5lang/hi_ep01_hook_shubh.mp3",
+      "duration_sec": 37.8
+    },
+    {
+      "course_id": 1,
+      "title": "Hindi — Rahul (Male) 1-Min Sample",
+      "lang_key": "hi",
+      "speaker": "rahul",
+      "episode": 1,
+      "rel_path": "samples_5lang/hi_ep01_hook_rahul.mp3",
+      "duration_sec": 54.8
+    },
+    {
+      "course_id": 1,
+      "title": "Hindi — Pooja (Female) 1-Min Sample",
+      "lang_key": "hi",
+      "speaker": "pooja",
+      "episode": 1,
+      "rel_path": "samples_5lang/hi_ep01_hook_pooja.mp3",
+      "duration_sec": 51.3
+    },
+    {
+      "course_id": 1,
+      "title": "Hindi — Ritu (Female) 1-Min Sample",
+      "lang_key": "hi",
+      "speaker": "ritu",
+      "episode": 1,
+      "rel_path": "samples_5lang/hi_ep01_hook_ritu.mp3",
+      "duration_sec": 44.1
+    },
+    {
+      "course_id": 1,
+      "title": "Tamil — Shubh (Male) 1-Min Sample",
+      "lang_key": "ta",
+      "speaker": "shubh",
+      "episode": 1,
+      "rel_path": "samples_5lang/ta_ep01_hook_shubh.mp3",
+      "duration_sec": 47.2
+    },
+    {
+      "course_id": 1,
+      "title": "Tamil — Rahul (Male) 1-Min Sample",
+      "lang_key": "ta",
+      "speaker": "rahul",
+      "episode": 1,
+      "rel_path": "samples_5lang/ta_ep01_hook_rahul.mp3",
+      "duration_sec": 55.4
+    },
+    {
+      "course_id": 1,
+      "title": "Tamil — Pooja (Female) 1-Min Sample",
+      "lang_key": "ta",
+      "speaker": "pooja",
+      "episode": 1,
+      "rel_path": "samples_5lang/ta_ep01_hook_pooja.mp3",
+      "duration_sec": 53.0
+    },
+    {
+      "course_id": 1,
+      "title": "Tamil — Ritu (Female) 1-Min Sample",
+      "lang_key": "ta",
+      "speaker": "ritu",
+      "episode": 1,
+      "rel_path": "samples_5lang/ta_ep01_hook_ritu.mp3",
+      "duration_sec": 52.5
+    },
+    {
+      "course_id": 1,
+      "title": "Kannada — Shubh (Male) 1-Min Sample",
+      "lang_key": "kn",
+      "speaker": "shubh",
+      "episode": 1,
+      "rel_path": "samples_5lang/kn_ep01_hook_shubh.mp3",
+      "duration_sec": 55.1
+    },
+    {
+      "course_id": 1,
+      "title": "Kannada — Rahul (Male) 1-Min Sample",
+      "lang_key": "kn",
+      "speaker": "rahul",
+      "episode": 1,
+      "rel_path": "samples_5lang/kn_ep01_hook_rahul.mp3",
+      "duration_sec": 65.1
+    },
+    {
+      "course_id": 1,
+      "title": "Kannada — Pooja (Female) 1-Min Sample",
+      "lang_key": "kn",
+      "speaker": "pooja",
+      "episode": 1,
+      "rel_path": "samples_5lang/kn_ep01_hook_pooja.mp3",
+      "duration_sec": 61.4
+    },
+    {
+      "course_id": 1,
+      "title": "Kannada — Ritu (Female) 1-Min Sample",
+      "lang_key": "kn",
+      "speaker": "ritu",
+      "episode": 1,
+      "rel_path": "samples_5lang/kn_ep01_hook_ritu.mp3",
+      "duration_sec": 55.3
+    },
+    {
+      "course_id": 1,
+      "title": "Gujarati — Shubh (Male) 1-Min Sample",
+      "lang_key": "gu",
+      "speaker": "shubh",
+      "episode": 1,
+      "rel_path": "samples_5lang/gu_ep01_hook_shubh.mp3",
+      "duration_sec": 50.3
+    },
+    {
+      "course_id": 1,
+      "title": "Gujarati — Rahul (Male) 1-Min Sample",
+      "lang_key": "gu",
+      "speaker": "rahul",
+      "episode": 1,
+      "rel_path": "samples_5lang/gu_ep01_hook_rahul.mp3",
+      "duration_sec": 56.0
+    },
+    {
+      "course_id": 1,
+      "title": "Gujarati — Pooja (Female) 1-Min Sample",
+      "lang_key": "gu",
+      "speaker": "pooja",
+      "episode": 1,
+      "rel_path": "samples_5lang/gu_ep01_hook_pooja.mp3",
+      "duration_sec": 52.8
+    },
+    {
+      "course_id": 1,
+      "title": "Gujarati — Ritu (Female) 1-Min Sample",
+      "lang_key": "gu",
+      "speaker": "ritu",
+      "episode": 1,
+      "rel_path": "samples_5lang/gu_ep01_hook_ritu.mp3",
+      "duration_sec": 50.3
+    },
+    {
+      "course_id": 1,
+      "title": "Course 1 Ep 01 (TE)",
+      "lang_key": "te",
+      "speaker": "shubh",
+      "episode": 1,
+      "rel_path": "course_1/te_ep01_shubh.mp3",
+      "duration_sec": 175.8
+    },
+    {
+      "course_id": 1,
+      "title": "Course 1 Ep 02 (TE)",
+      "lang_key": "te",
+      "speaker": "shubh",
+      "episode": 2,
+      "rel_path": "course_1/te_ep02_shubh.mp3",
+      "duration_sec": 170.3
+    },
+    {
+      "course_id": 1,
+      "title": "Course 1 Ep 03 (TE)",
+      "lang_key": "te",
+      "speaker": "shubh",
+      "episode": 3,
+      "rel_path": "course_1/te_ep03_shubh.mp3",
+      "duration_sec": 165.9
+    },
+    {
+      "course_id": 1,
+      "title": "Course 1 Ep 04 (TE)",
+      "lang_key": "te",
+      "speaker": "shubh",
+      "episode": 4,
+      "rel_path": "course_1/te_ep04_shubh.mp3",
+      "duration_sec": 132.1
+    },
+    {
+      "course_id": 1,
+      "title": "Course 1 Ep 05 (TE)",
+      "lang_key": "te",
+      "speaker": "shubh",
+      "episode": 5,
+      "rel_path": "course_1/te_ep05_shubh.mp3",
+      "duration_sec": 97.6
+    },
+    {
+      "course_id": 1,
+      "title": "Course 1 Ep 06 (TE)",
+      "lang_key": "te",
+      "speaker": "shubh",
+      "episode": 6,
+      "rel_path": "course_1/te_ep06_shubh.mp3",
+      "duration_sec": 111.8
+    },
+    {
+      "course_id": 1,
+      "title": "Course 1 Ep 07 (TE)",
+      "lang_key": "te",
+      "speaker": "shubh",
+      "episode": 7,
+      "rel_path": "course_1/te_ep07_shubh.mp3",
+      "duration_sec": 87.3
+    },
+    {
+      "course_id": 1,
+      "title": "Course 1 Ep 08 (TE)",
+      "lang_key": "te",
+      "speaker": "shubh",
+      "episode": 8,
+      "rel_path": "course_1/te_ep08_shubh.mp3",
+      "duration_sec": 91.0
+    },
+    {
+      "course_id": 1,
+      "title": "Course 1 Ep 09 (TE)",
+      "lang_key": "te",
+      "speaker": "shubh",
+      "episode": 9,
+      "rel_path": "course_1/te_ep09_shubh.mp3",
+      "duration_sec": 67.4
+    },
+    {
+      "course_id": 1,
+      "title": "Course 1 Ep 10 (TE)",
+      "lang_key": "te",
+      "speaker": "shubh",
+      "episode": 10,
+      "rel_path": "course_1/te_ep10_shubh.mp3",
+      "duration_sec": 88.7
+    },
+    {
+      "course_id": 1,
+      "title": "Course 1 Ep 11 (TE)",
+      "lang_key": "te",
+      "speaker": "shubh",
+      "episode": 11,
+      "rel_path": "course_1/te_ep11_shubh.mp3",
+      "duration_sec": 86.2
+    },
+    {
+      "course_id": 1,
+      "title": "Course 1 Ep 12 (TE)",
+      "lang_key": "te",
+      "speaker": "shubh",
+      "episode": 12,
+      "rel_path": "course_1/te_ep12_shubh.mp3",
+      "duration_sec": 78.1
+    },
+    {
+      "course_id": 1,
+      "title": "Course 1 Ep 13 (TE)",
+      "lang_key": "te",
+      "speaker": "shubh",
+      "episode": 13,
+      "rel_path": "course_1/te_ep13_shubh.mp3",
+      "duration_sec": 77.4
+    },
+    {
+      "course_id": 1,
+      "title": "Course 1 Ep 14 (TE)",
+      "lang_key": "te",
+      "speaker": "shubh",
+      "episode": 14,
+      "rel_path": "course_1/te_ep14_shubh.mp3",
+      "duration_sec": 74.7
+    },
+    {
+      "course_id": 1,
+      "title": "Course 1 Ep 15 (TE)",
+      "lang_key": "te",
+      "speaker": "shubh",
+      "episode": 15,
+      "rel_path": "course_1/te_ep15_shubh.mp3",
+      "duration_sec": 86.3
+    },
+    {
+      "course_id": 2,
+      "title": "Course 2 Ep 01 (TE)",
+      "lang_key": "te",
+      "speaker": "pooja",
+      "episode": 1,
+      "rel_path": "course_2/te_ep01_pooja.mp3",
+      "duration_sec": 196.4
+    },
+    {
+      "course_id": 2,
+      "title": "Course 2 Ep 02 (TE)",
+      "lang_key": "te",
+      "speaker": "pooja",
+      "episode": 2,
+      "rel_path": "course_2/te_ep02_pooja.mp3",
+      "duration_sec": 186.5
+    },
+    {
+      "course_id": 2,
+      "title": "Course 2 Ep 03 (TE)",
+      "lang_key": "te",
+      "speaker": "pooja",
+      "episode": 3,
+      "rel_path": "course_2/te_ep03_pooja.mp3",
+      "duration_sec": 184.4
+    },
+    {
+      "course_id": 3,
+      "title": "Course 3 Ep 01 (TE)",
+      "lang_key": "te",
+      "speaker": "rahul",
+      "episode": 1,
+      "rel_path": "course_3/te_ep01_rahul.mp3",
+      "duration_sec": 547.6
+    },
+    {
+      "course_id": 4,
+      "title": "Course 4 Ep 01 (TE)",
+      "lang_key": "te",
+      "speaker": "ritu",
+      "episode": 1,
+      "rel_path": "course_4/te_ep01_ritu.mp3",
+      "duration_sec": 158.2
+    },
+    {
+      "course_id": 4,
+      "title": "Course 4 Ep 02 (TE)",
+      "lang_key": "te",
+      "speaker": "ritu",
+      "episode": 2,
+      "rel_path": "course_4/te_ep02_ritu.mp3",
+      "duration_sec": 154.7
+    }
+  ],
+  "client_references": [
+    {
+      "course_id": 1,
+      "title": "1 Health_Insurance_Claim_Mastery_English",
+      "rel_path": "client_reference/course1_1_Health_Insurance_Claim_Mastery_English.mp3.mpeg",
+      "duration_sec": 56.5
+    },
+    {
+      "course_id": 1,
+      "title": "2 Health_Insurance_Claim_Mastery_Telugu",
+      "rel_path": "client_reference/course1_2_Health_Insurance_Claim_Mastery_Telugu.mp3.mpeg",
+      "duration_sec": 46.0
+    },
+    {
+      "course_id": 2,
+      "title": "1 After_a_Death_in_the_Family_English",
+      "rel_path": "client_reference/course2_1_After_a_Death_in_the_Family_English.mp3.mpeg",
+      "duration_sec": 50.7
+    },
+    {
+      "course_id": 2,
+      "title": "2 After_a_Death_in_the_Family_Telugu",
+      "rel_path": "client_reference/course2_2_After_a_Death_in_the_Family_Telugu.mp3.mpeg",
+      "duration_sec": 62.5
+    },
+    {
+      "course_id": 3,
+      "title": "1 Mind_Emotions_Decoded_English",
+      "rel_path": "client_reference/course3_1_Mind_Emotions_Decoded_English.mp3.mpeg",
+      "duration_sec": 43.6
+    },
+    {
+      "course_id": 3,
+      "title": "2 Mind_Emotions_Decoded_Telugu",
+      "rel_path": "client_reference/course3_2_Mind_Emotions_Decoded_Telugu.mp3.mpeg",
+      "duration_sec": 48.0
+    },
+    {
+      "course_id": 4,
+      "title": "1 Scam-Proof_Your_Family_English",
+      "rel_path": "client_reference/course4_1_Scam-Proof_Your_Family_English.mp3.mpeg",
+      "duration_sec": 53.9
+    },
+    {
+      "course_id": 4,
+      "title": "2 Scam-Proof_Your_Family_Telugu",
+      "rel_path": "client_reference/course4_2_Scam-Proof_Your_Family_Telugu.mp3.mpeg",
+      "duration_sec": 55.7
+    }
+  ]
+}
