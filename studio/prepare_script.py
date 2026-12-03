@@ -45,14 +45,19 @@ def _call_sarvam_llm(prompt: str, sarvam_key: str) -> str:
                 "model": "sarvam-105b",
                 "messages": [{"role": "user", "content": prompt}],
                 "temperature": 0.2,
+                "reasoning_effort": "low",
+                "max_tokens": 16384,
             }
         ).encode("utf-8"),
         headers={"Authorization": f"Bearer {sarvam_key}", "Content-Type": "application/json"},
         method="POST",
     )
-    with urllib.request.urlopen(req, timeout=90) as resp:
+    with urllib.request.urlopen(req, timeout=120) as resp:
         data = json.loads(resp.read().decode("utf-8"))
-        return (data["choices"][0]["message"]["content"] or "").strip()
+        content = (data["choices"][0]["message"].get("content") or "").strip()
+        if not content:
+            raise RuntimeError("Sarvam-105B returned empty content")
+        return content
 
 
 def convert_episode_with_gemini(
